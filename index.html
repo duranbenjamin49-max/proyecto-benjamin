@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Benjamin Duran Mendez | Portafolio Profesional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --bg-light-gradient: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+            --navbar-bg-light: rgba(255, 255, 255, 0.8);
+            --card-bg-light: #ffffff;
+            --section-bg-alt-light: #f1f5f9;
+            --poppins: 'Poppins', sans-serif;
+            --border-radius-lg: 24px;
+            --border-radius-md: 16px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-bs-theme="dark"] {
+            --bg-light-gradient: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+            --navbar-bg-light: rgba(15, 23, 42, 0.8);
+            --card-bg-light: #1e293b;
+            --section-bg-alt-light: #0b0f19;
+        }
+
+        body {
+            font-family: var(--poppins);
+            background: var(--bg-light-gradient);
+            background-attachment: fixed;
+            transition: var(--transition-smooth);
+            overflow-x: hidden;
+        }
+
+        .section-padding {
+            padding-top: 5rem !important;
+            padding-bottom: 5rem !important;
+        }
+
+        .bg-section-light {
+            background-color: var(--section-bg-alt-light) !important;
+            transition: var(--transition-smooth);
+        }
+
+        .text-gradient {
+            background: var(--primary-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .heading-line {
+            width: 60px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .custom-navbar {
+            background: var(--navbar-bg-light);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--bs-heading-color);
+            position: relative;
+        }
+
+        .btn-theme-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            background: var(--card-bg-light);
+            color: #097934;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .btn-theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            background: var(--primary-gradient);
+            color: #ffffff;
+        }
+
+        .btn-primary-gradient {
+            background: var(--primary-gradient);
+            color: #ffffff !important;
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid #7c3aed;
+            color: #7c3aed !important;
+            border-radius: var(--border-radius-md);
+            font-weight: 500;
+            background: transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-gradient);
+            color: #ffffff !important;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            padding-top: 120px;
+            padding-bottom: 60px;
+        }
+
+        .social-links a {
+            transition: var(--transition-smooth);
+        }
+
+        .social-links a:hover {
+            color: #7c3aed !important;
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .profile-card, .glass-card, .skill-card, .project-card, .contact-card {
+            background-color: var(--card-bg-light) !important;
+            border-radius: var(--border-radius-lg) !important;
+            transition: var(--transition-smooth);
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .avatar-bg-gradient {
+            background: var(-);
+            display: inline-block;
+        }
+
+        .tech-badge {
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px !important;
+            font-weight: 500;
+        }
+
+        .check-item {
+            background: rgba(124, 58, 237, 0.05);
+            border: 1px solid rgba(124, 58, 237, 0.1);
+        }
+
+        .icon-box {
+            width: 65px;
+            height: 65px;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .html-box { background: rgba(229, 76, 38, 0.1); color: #e54c26; }
+        .css-box { background: rgba(33, 150, 243, 0.1); color: #2196f3; }
+        .js-box { background: rgba(247, 223, 30, 0.1); color: #dfbe12; }
+        .bs-box { background: rgba(124, 58, 237, 0.1); color: #7c3aed; }
+
+        .skill-card:hover, .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08) !important;
+        }
+
+        .project-img-wrapper {
+            overflow: hidden;
+            height: 220px;
+        }
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.1);
+        }
+        .project-icon {
+            position: absolute;
+            bottom: -15px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="#">BDM.dev</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#hero">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#about">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#skills">Habilidades</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#projects">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#contact">Contacto</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button id="themeToggle" class="btn btn-theme-toggle" aria-label="Cambiar tema">
+                            <i id="themeIcon" class="bi bi-moon-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+                        <i class="bi bi-stars"></i> Disponible para Freelance
+                    </span>
+                    <h1 class="display-4 fw-bold mb-3">Hola, soy <span class="text-gradient">Benjamin Duran Mendez</span> 👋</h1>
+                    <p class="lead mb-4 fs-4 opacity-75">Frontend Developer • UI Lover • Freelancer</p>
+                    <p class="mb-5 text-secondary">
+                        Desarrollador web creativo, enfocado en crear experiencias modernas, rápidas y que convierten.
+                    </p>
+                    <div class="d-sm-flex justify-content-center justify-content-lg-start gap-3 mb-5">
+                        <a href="#projects" class="btn btn-primary-gradient px-4 py-3 mb-3 mb-sm-0 shadow-sm">Ver proyectos</a>
+                        <a href="#contact" class="btn btn-outline-custom px-4 py-3 mb-3 mb-sm-0">Contáctame</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card profile-card p-4 shadow-lg text-center border-0">
+                        <div class="position-relative d-inline-block mx-auto mb-4">
+                            <div class="avatar-bg-gradient rounded-circle p-1">
+                                <img src="c:\Users\Mendez\OneDrive\Escritorio\portafolios benjamin\benjafoto1806.jpeg">
+                            </div>
+                        </div>
+                        <h3 class="fw-bold mb-1">Benjamin Duran</h3>
+                        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                            <span class="badge tech-badge bg-light text-dark border">HTML5</span>
+                            <span class="badge tech-badge bg-light text-dark border">CSS3</span>
+                            <span class="badge tech-badge bg-light text-dark border">JavaScript</span>
+                            <span class="badge tech-badge bg-light text-dark border">Bootstrap 5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6 mb-2">Sobre Mí 💫</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-10 col-lg-8">
+                    <div class="card glass-card p-4 p-md-5 border-0 shadow-sm text-center">
+                        <p class="fs-5 text-secondary">
+                            Soy un desarrollador web enfocado en crear soluciones tecnológicas limpias, rápidas y estructuralmente óptimas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-5 bg-section-light section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6 mb-2">Mis Habilidades ⚡</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-6 col-lg-3">
+                    <div class="card skill-card text-center p-4 border-0 h-100 shadow-sm">
+                        <div class="icon-box html-box mx-auto mb-3"><i class="bi bi-filetype-html fs-2"></i></div>
+                        <h4 class="fw-bold h5">HTML</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card skill-card text-center p-4 border-0 h-100 shadow-sm">
+                        <div class="icon-box css-box mx-auto mb-3"><i class="bi bi-palette-fill fs-2"></i></div>
+                        <h4 class="fw-bold h5">CSS</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card skill-card text-center p-4 border-0 h-100 shadow-sm">
+                        <div class="icon-box js-box mx-auto mb-3"><i class="bi bi-braces fs-2"></i></div>
+                        <h4 class="fw-bold h5">JavaScript</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card skill-card text-center p-4 border-0 h-100 shadow-sm">
+                        <div class="icon-box bs-box mx-auto mb-3"><i class="bi bi-bootstrap-fill fs-2"></i></div>
+                        <h4 class="fw-bold h5">Bootstrap</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5 section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6 mb-2">Proyectos Destacados 🚀</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card project-card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="project-img-wrapper position-relative">
+                            <img src="https://" class="card-img-top" alt="Landing Page">
+                        </div>
+                        <div class="card-body p-4">file:///C:/Users/Mendez/Downloads/WhatsApp%20Image%202026-05-30%20at%2011.53.46%20PM.jpeg
+                            <h4 class="fw-bold h5 mb-2">Landing Page</h4>
+                            <p class="text-muted small mb-0">Página de aterrizaje optimizada para conversiones.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="project-img-wrapper position-relative">
+                            <img src="benjafoto1806.jpegs" class="card-img-top" alt="Tienda Online">
+                        </div>
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold h5 mb-2">Tienda Online</h4>
+                            <p class="text-muted small mb-0">E-commerce interactivo con carrito de compras.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="project-img-wrapper position-relative">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Dashboard">
+                        </div>
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold h5 mb-2">Dashboard</h4>
+                            <p class="text-muted small mb-0">Panel de administración interactivo con métricas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-section-light section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6 mb-2">Hablemos 📨</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card contact-card p-4 p-md-5 border-0 shadow-sm">
+                        <div id="successAlert" class="alert alert-success d-none rounded-4 mb-4" role="alert">
+                            ¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto.
+                        </div>
+                        <form id="contactForm" novalidate>
+                            <div class="mb-3">
+                                <label for="userName" class="form-label fw-medium">Nombre Completo</label>
+                                <input type="text" class="form-control" id="userName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="userEmail" class="form-label fw-medium">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="userEmail" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="userMessage" class="form-label fw-medium">Tu Mensaje</label>
+                                <textarea class="form-control" id="userMessage" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-gradient w-100 py-3">Enviar Mensaje</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center border-top">
+        <p class="text-secondary mb-0 small">
+            Hecho con ❤️, Benjamin Duran Mendez &copy; 2026.
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlElement = document.documentElement;
+            const themeToggleBtn = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+            const themeColors = { light: '#ffffff', dark: '#0f172a' };
+
+            function applyTheme(theme) {
+                htmlElement.setAttribute('data-bs-theme', theme);
+                localStorage.setItem('portfolio-theme', theme);
+                if (metaThemeColor) metaThemeColor.setAttribute('content', themeColors[theme]);
+                
+                // Cambia el icono correctamente
+                if (theme === 'dark') {
+                    themeIcon.className = 'bi bi-sun-fill';
+                } else {
+                    themeIcon.className = 'bi bi-moon-fill';
+                }
+            }
+
+            // Cargar tema guardado o usar 'light' por defecto
+            const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+            applyTheme(savedTheme);
+
+            // Evento CLICK que ejecuta el cambio inmediato
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                applyTheme(newTheme);
+            });
+
+            // Formulario
+            const contactForm = document.getElementById('contactForm');
+            const successAlert = document.getElementById('successAlert');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (contactForm.checkValidity()) {
+                    successAlert.classList.remove('d-none');
+                    contactForm.reset();
+                    setTimeout(() => successAlert.classList.add('d-none'), 4000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
